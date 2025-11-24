@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Endocrine Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Metabolic/Endocrine Risk Assessment</h1></header>
+    <div id="realtime-notifications"></div>
+
+    <div class="main-content">
+        <div class="assessment-card">
+            <a href="index.html" class="nav-link">← Back to Home</a>
+            <h2>Patient Data & Risk Factors</h2>
+            
+            <form id="endocrineForm">
+                <label for="age_endo">Age (Years):</label>
+                <input type="number" id="age_endo" min="20" max="80" required>
+                
+                <label for="weight_endo">Weight (kg):</label>
+                <input type="number" id="weight_endo" step="0.1" required>
+                
+                <label for="height_endo">Height (m):</label>
+                <input type="number" id="height_endo" step="0.01" required>
+                
+                <hr>
+
+                <label for="tsh">TSH Level (mIU/L):</label>
+                <input type="number" id="tsh" step="0.1" required>
+                
+                <label>Family History of Diabetes:</label>
+                <input type="radio" name="familyHistory" value="yes" required> Yes
+                <input type="radio" name="familyHistory" value="no"> No
+                
+                <label>History of High Glucose:</label>
+                <input type="radio" name="highGlucose" value="yes" required> Yes
+                <input type="radio" name="highGlucose" value="no"> No
+                
+                <button type="submit">Calculate & Save Risk</button>
+            </form>
+            
+            <div id="results">
+                <h2>Assessment Results</h2>
+                <p>Submit the form above to view results.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="websocket_client.js"></script>
+    <script src="endocrine_script.js"></script>
+</body>
+</html>

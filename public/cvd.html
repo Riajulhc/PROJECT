@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CVD Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Cardiovascular Risk Assessment</h1></header>
+    <div id="realtime-notifications"></div>
+
+    <div class="main-content">
+        <div class="assessment-card">
+            <a href="index.html" class="nav-link">← Back to Home</a>
+            <h2>Patient Data & Lifestyle</h2>
+            
+            <form id="cvdForm">
+                <label for="age">Age (Years):</label>
+                <input type="number" id="age" min="20" max="80" required>
+                
+                <label for="weight">Weight (kg):</label>
+                <input type="number" id="weight" step="0.1" required>
+                
+                <label for="height">Height (m):</label>
+                <input type="number" id="height" step="0.01" required>
+
+                <hr>
+
+                <label for="systolic">Systolic BP (mmHg):</label>
+                <input type="number" id="systolic" min="120" required>
+
+                <label for="systolic">Diastolic BP (mmHg):</label>
+                <input type="number" id="diastolic" min="80" required>
+                
+                <label for="cholesterol">Total Cholesterol (mg/dL):</label>
+                <input type="number" id="cholesterol" min="100" required>
+                
+                <label>Smoking Status:</label>
+                <input type="radio" name="smoker" value="yes" required> Smoker
+                <input type="radio" name="smoker" value="no"> Non-Smoker
+                
+                <label>Diabetes Diagnosis:</label>
+                <input type="radio" name="diabetes" value="yes" required> Yes
+                <input type="radio" name="diabetes" value="no"> No
+                
+                <button type="submit">Calculate & Save Risk</button>
+            </form>
+            
+            <div id="results">
+                <h2>Assessment Results</h2>
+                <p>Submit the form above to view results.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="websocket_client.js"></script>
+    <script src="cvd_script.js"></script>
+</body>
+</html>

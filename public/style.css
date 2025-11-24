@@ -1,0 +1,451 @@
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+
+/* --- Global Reset & Typography --- */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-bottom: 40px;
+    color: #333;
+    background-color: #F8F9FA;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: #1A5276; 
+}
+
+h1 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E9ECEF;
+}
+
+/* --- Hero Section (Homepage Only) --- */
+.hero-section {
+    width: 100%;
+    height: 350px;
+    /* 🎯 UPDATED IMAGE LINK FOR HOMEPAGE HERO */
+    background-image: url('https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&h=600&q=80'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    color: white;
+    margin-bottom: 10px;
+    border-bottom: none;
+}
+.hero-content p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+.hero-content .hero-subtext {
+    font-weight: 600;
+    font-size: 1.3em;
+    margin-top: 20px;
+}
+
+/* --- Page Banner (Assessment Pages) --- */
+.page-banner {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 50, 100, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-overlay h2 {
+    color: white;
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+}
+
+
+/* --- Container and Form Styling (General) --- */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E0E0E0;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-page {
+    margin-top: -80px;
+    position: relative;
+    z-index: 2;
+}
+
+
+label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #495057;
+    font-size: 1em;
+}
+
+input[type="number"], select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1em;
+}
+input[type="number"]:focus, select:focus {
+    border-color: #007ACC;
+    box-shadow: 0 0 0 0.2rem rgba(0, 122, 204, 0.25);
+    outline: none;
+}
+
+.radio-group {
+    margin-top: 10px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.radio-group input[type="radio"] {
+    margin-right: 5px;
+}
+.radio-group label {
+    font-weight: 400;
+    color: #343a40;
+    margin-top: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+
+/* --- Navigation/Selection Page Styling (Cards) --- */
+.selector-container {
+    max-width: 960px;
+    padding: 60px;
+}
+
+.assessment-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.assessment-card {
+    flex: 0 1 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #E0E0E0;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.assessment-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-color: #007ACC;
+}
+
+.card-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+}
+
+.card-cvd h2, .card-cvd p, .card-cvd .action-link, .card-cvd .card-icon { color: #C0392B; }
+.card-endocrine h2, .card-endocrine p, .card-endocrine .action-link, .card-endocrine .card-icon { color: #E67E22; }
+
+.assessment-card h2 { 
+    font-size: 1.8em; 
+    font-weight: 700; 
+    margin-bottom: 10px; 
+    border-bottom: none;
+}
+.assessment-card p { 
+    font-size: 0.95em; 
+    line-height: 1.5; 
+    margin-bottom: 20px;
+    color: #555;
+}
+.assessment-card .action-link { 
+    font-weight: 600; 
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 3px;
+    display: inline-block;
+    font-size: 1.1em;
+}
+
+/* --- Form/Assessment Page Common Styles --- */
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    text-decoration: none;
+    color: #007ACC;
+    font-weight: 600;
+    font-size: 1.05em;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: #005A99;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 40px;
+    background-color: #007ACC;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 15px rgba(0, 122, 204, 0.3);
+}
+
+button:hover {
+    background-color: #005A99;
+    transform: translateY(-2px);
+}
+
+/* --- Results Section (and History Page Header) --- */
+.results {
+    margin-top: 50px;
+    padding: 30px;
+    border-top: 5px solid #007ACC;
+    background-color: #fcfcfc;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.results h2 {
+    color: #1A5276;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #E9ECEF;
+    padding-bottom: 15px;
+}
+
+.results p {
+    font-size: 1.05em;
+    margin-bottom: 10px;
+}
+
+/* --- History Table Styling (FIXED) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Added table shadow */
+}
+th, td {
+    border: 1px solid #f0f0f0;
+    padding: 12px;
+    text-align: left; 
+    vertical-align: middle; /* Vertically align content */
+}
+th {
+    background-color: #e8f4f8;
+    color: #1A5276;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    text-align: center; /* Center column headers */
+}
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* 🛑 ALIGNMENT FIX: Center the content in all numerical/status columns */
+/* Adjust the nth-child selector based on your final column order */
+td:nth-child(3), /* Type */
+td:nth-child(4), /* BMI */
+td:nth-child(5), /* Score */
+td:nth-child(6), /* Category */
+td:nth-child(7) { /* Risk Meter */
+    text-align: center; 
+}
+
+
+/* --- RISK METER FIXES (Visibility) --- */
+.risk-meter-container {
+    width: 100px; /* 🛑 FIX 1: Explicit width for proper column sizing */
+    height: 8px;
+    background-color: #E9ECEF;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 5px auto; /* Center the meter within its cell */
+}
+.risk-meter-bar {
+    height: 100%;
+    transition: width 0.5s ease-out;
+}
+/* Risk Meter Colors (matches badge colors) */
+.low-risk .risk-meter-bar { background-color: #2ECC71; }
+.moderate-risk .risk-meter-bar { background-color: #F1C40F; }
+.high-risk .risk-meter-bar { background-color: #E74C3C; }
+
+
+/* --- RISK BADGES (for Category column) --- */
+.risk-category {
+    font-weight: 700;
+    display: inline-block;
+    margin-left: 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.high-risk { 
+    color: #A94442; 
+    background-color: #F2DEDE;
+    border: 1px solid #EBCCD1; 
+}
+.moderate-risk { 
+    color: #8A6D3B; 
+    background-color: #FCF8E3;
+    border: 1px solid #FAEBCC;
+}
+.low-risk { 
+    color: #3C763D; 
+    background-color: #DFF0D8;
+    border: 1px solid #D6E9C6;
+}
+
+
+/* --- Advice/Disclaimer --- */
+.advice {
+    margin-top: 35px;
+    padding: 20px;
+    border-left: 6px solid #007ACC;
+    background-color: #E8F6F8;
+    font-style: italic;
+    color: #333;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.disclaimer-note {
+    font-size: 0.8em;
+    color: #6c757d;
+    margin-top: 50px;
+    text-align: center;
+    line-height: 1.5;
+    padding: 0 20px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2em;
+    }
+    .hero-content p {
+        font-size: 1em;
+    }
+    .hero-content .hero-subtext {
+        font-size: 1.1em;
+    }
+    .assessment-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .assessment-card {
+        flex: 0 1 90%;
+    }
+    .page-banner {
+        height: 150px;
+    }
+    .banner-overlay h2 {
+        font-size: 1.8em;
+    }
+    .container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .results h2 {
+        font-size: 1.5em;
+    }
+    .risk-section h3 {
+        font-size: 1.1em;
+    }
+    button {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
