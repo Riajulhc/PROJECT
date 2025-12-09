@@ -1,53 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Endocrine Risk Assessment</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metabolic / Endocrine Risk Assessment</title>
+  <style>
+    :root{
+      --bg:#f6f8fa;
+      --card:#ffffff;
+      --muted:#6c757d;
+      --accent:#0b74ff;
+      --danger:#d9534f;
+      --success:#28a745;
+      --warning:#ffc107;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%;margin:0;background:var(--bg);color:#222}
+    .header-banner{
+      background:linear-gradient(90deg,var(--accent),#0062cc);
+      color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .container{max-width:900px;margin:28px auto;padding:18px}
+    .assessment-form-card{background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(17,24,39,0.06);padding:22px}
+
+    h2,h3{margin:0 0 12px 0}
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{font-weight:600;margin-bottom:6px}
+    input[type="number"],select{padding:10px;border-radius:8px;border:1px solid #e6e9ee;background:#fbfdff}
+    .full{grid-column:1/-1}
+
+    .radios{display:flex;gap:14px;align-items:center}
+    .muted{color:var(--muted)}
+
+    button{padding:12px 14px;border-radius:8px;border:0;color:white;background:var(--accent);cursor:pointer;font-weight:700}
+    button.secondary{background:#6c757d}
+
+    .results{margin-top:18px;padding:14px;border-radius:8px;border:1px dashed #e6e9ee;background:#fcfeff}
+    .risk-category{display:inline-block;padding:8px 12px;border-radius:999px;font-weight:700}
+
+    .low{background:rgba(40,167,69,0.12);color:var(--success);border:1px solid rgba(40,167,69,0.18)}
+    .moderate{background:rgba(255,193,7,0.08);color:var(--warning);border:1px solid rgba(255,193,7,0.14)}
+    .high{background:rgba(217,83,79,0.08);color:var(--danger);border:1px solid rgba(217,83,79,0.14)}
+
+    .meta{font-size:0.9em;color:var(--muted);margin-top:8px}
+
+    @media (max-width:700px){form{grid-template-columns:1fr} .header-banner{flex-direction:column;align-items:flex-start}}
+  </style>
 </head>
 <body>
-    <header><h1>Metabolic/Endocrine Risk Assessment</h1></header>
-    <div id="realtime-notifications"></div>
-
-    <div class="main-content">
-        <div class="assessment-card">
-            <a href="index.html" class="nav-link">← Back to Home</a>
-            <h2>Patient Data & Risk Factors</h2>
-            
-            <form id="endocrineForm">
-                <label for="age_endo">Age (Years):</label>
-                <input type="number" id="age_endo" min="20" max="80" required>
-                
-                <label for="weight_endo">Weight (kg):</label>
-                <input type="number" id="weight_endo" step="0.1" required>
-                
-                <label for="height_endo">Height (m):</label>
-                <input type="number" id="height_endo" step="0.01" required>
-                
-                <hr>
-
-                <label for="tsh">TSH Level (mIU/L):</label>
-                <input type="number" id="tsh" step="0.1" required>
-                
-                <label>Family History of Diabetes:</label>
-                <input type="radio" name="familyHistory" value="yes" required> Yes
-                <input type="radio" name="familyHistory" value="no"> No
-                
-                <label>History of High Glucose:</label>
-                <input type="radio" name="highGlucose" value="yes" required> Yes
-                <input type="radio" name="highGlucose" value="no"> No
-                
-                <button type="submit">Calculate & Save Risk</button>
-            </form>
-            
-            <div id="results">
-                <h2>Assessment Results</h2>
-                <p>Submit the form above to view results.</p>
-            </div>
-        </div>
+  <div class="header-banner">
+    <div>
+      <h2 style="font-size:18px;margin-bottom:6px">Metabolic / Endocrine Risk Assessment</h2>
+      <div style="font-size:13px;opacity:0.95">Quick risk calculator — approximate only. Not a diagnosis.</div>
     </div>
+    <a href="index.html" style="color:white;text-decoration:underline;align-self:center">← Back to Home</a>
+  </div>
 
-    <script src="websocket_client.js"></script>
-    <script src="endocrine_script.js"></script>
+  <div class="container">
+    <div class="assessment-form-card">
+      <h3>Patient Data & Risk Factors</h3>
+
+      <form id="endocrineAssessmentForm" aria-describedby="form-help">
+        <div>
+          <label for="age">Age (years)</label>
+          <input type="number" id="age" name="age" min="18" max="120" placeholder="e.g., 45" required />
+        </div>
+
+        <div>
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" name="weight" step="0.1" min="20" max="400" placeholder="e.g., 78" required />
+        </div>
+
+        <div>
+          <label for="height">Height (m)</label>
+          <input type="number" id="height" name="height" step="0.01" min="0.8" max="2.5" placeholder="e.g., 1.65" required />
+        </div>
+
+        <div>
+          <label for="tsh_level">TSH (mIU/L)</label>
+          <input type="number" id="tsh_level" name="tsh_level" step="0.1" min="0.01" max="100" placeholder="e.g., 2.5" required />
+        </div>
+
+        <div>
+          <label>Family History of Diabetes</label>
+          <div class="radios">
+            <label class="muted"><input type="radio" name="family_diabetes" value="1"> Yes</label>
+            <label class="muted"><input type="radio" name="family_diabetes" value="0" checked> No</label>
+          </div>
+        </div>
+
+        <div>
+          <label>History of High Glucose</label>
+          <div class="radios">
+            <label class="muted"><input type="radio" name="high_glucose_history" value="1"> Yes</label>
+            <label class="muted"><input type="radio" name="high_glucose_history" value="0" checked> No</label>
+          </div>
+        </div>
+
+        <div class="full" style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <button type="submit" id="calculateEndocrineButton">Calculate & Save Risk</button>
+          <button type="button" id="downloadJson" class="secondary">Download Last Result</button>
+        </div>
+
+        <div id="form-help" class="meta full">This tool computes a simple risk probability using age, BMI, TSH and two binary factors. It is for educational/demo purposes only.</div>
+      </form>
+
+      <div id="resultsContainer" class="results" style="display:none;margin-top:16px">
+        <div>
+          <strong>Risk Probability:</strong>
+          <span id="risk_probability" style="font-size:1.25em;margin-left:8px">--</span>
+          <span id="risk_category_display" class="risk-category" style="margin-left:12px">--</span>
+        </div>
+
+        <div class="meta" id="bmi_display">BMI: --</div>
+        <div class="meta" id="explanation">--</div>
+        <div class="meta" id="save_message">--</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple deterministic scoring model (for demo only)
+    // - Age: older increases risk
+    // - BMI: higher increases risk
+    // - TSH: abnormal low/high increases risk (both extremes)
+    // - Family history & prior high glucose add risk
+
+    function computeBMI(weight, height){
+      if(!height || height <= 0) return NaN;
+      return weight / (height * height);
+    }
+
+    function normalize(v, min, max){
+      if(v <= min) return 0;
+      if(v >= max) return 1;
+      return (v - min) / (max - min);
+    }
+
+    function computeRiskScore({age, bmi, tsh, family, highGlucose}){
+      // Each component contributes 0..1
+      const ageScore = normalize(age, 30, 80); // 30->0, 80->1
+      const bmiScore = normalize(bmi, 22, 40); // <22 low, >40 high
+
+      // TSH: ideal range ~0.4 - 4.0. Deviation from midpoint increases risk
+      const tshMid = 2.2;
+      const tshDev = Math.abs(tsh - tshMid);
+      const tshScore = normalize(tshDev, 0, 10); // larger deviation -> up to 1
+
+      const familyScore = family ? 1 : 0;
+      const glucoseScore = highGlucose ? 1 : 0;
+
+      // Weighted sum
+      const total = (
+        ageScore * 0.25 +
+        bmiScore * 0.35 +
+        tshScore * 0.15 +
+        familyScore * 0.15 +
+        glucoseScore * 0.10
+      );
+
+      // scale to 0-100
+      return Math.round(Math.min(1, total) * 100);
+    }
+
+    function categoryFromProbability(p){
+      if(p >= 60) return {label:'High', className:'high', advice:'High risk — recommend clinical evaluation.'};
+      if(p >= 35) return {label:'Moderate', className:'moderate', advice:'Moderate risk — consider screening and lifestyle changes.'};
+      return {label:'Low', className:'low', advice:'Low risk — maintain healthy lifestyle.'};
+    }
+
+    function readRadioValue(name){
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? Number(el.value) : 0;
+    }
+
+    const form = document.getElementById('endocrineAssessmentForm');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const riskEl = document.getElementById('risk_probability');
+    const categoryEl = document.getElementById('risk_category_display');
+    const bmiEl = document.getElementById('bmi_display');
+    const explanationEl = document.getElementById('explanation');
+    const saveMessageEl = document.getElementById('save_message');
+
+    function saveResult(obj){
+      try{
+        const history = JSON.parse(localStorage.getItem('endocrine_assessment_history')||'[]');
+        history.push(obj);
+        localStorage.setItem('endocrine_assessment_history', JSON.stringify(history));
+        localStorage.setItem('endocrine_assessment_last', JSON.stringify(obj));
+        return true;
+      }catch(e){
+        console.error('save error', e);
+        return false;
+      }
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const age = Number(document.getElementById('age').value);
+      const weight = Number(document.getElementById('weight').value);
+      const height = Number(document.getElementById('height').value);
+      const tsh = Number(document.getElementById('tsh_level').value);
+      const family = readRadioValue('family_diabetes');
+      const highGlucose = readRadioValue('high_glucose_history');
+
+      // Basic validation
+      if(!age || !weight || !height || isNaN(tsh)){
+        alert('Please fill all required fields with valid numbers.');
+        return;
+      }
+
+      const bmi = computeBMI(weight, height);
+      const probability = computeRiskScore({age, bmi, tsh, family, highGlucose});
+      const category = categoryFromProbability(probability);
+
+      // update UI
+      resultsContainer.style.display = 'block';
+      riskEl.textContent = probability + '%';
+      categoryEl.textContent = category.label;
+      categoryEl.className = 'risk-category ' + category.className;
+      bmiEl.textContent = 'BMI: ' + (isNaN(bmi) ? '--' : bmi.toFixed(1));
+      explanationEl.textContent = category.advice;
+
+      const timestamp = new Date().toISOString();
+      const record = {timestamp, age, weight, height, bmi: Number(bmi.toFixed(2)), tsh, family, highGlucose, probability};
+
+      const saved = saveResult(record);
+      saveMessageEl.textContent = saved ? 'Assessment saved locally.' : 'Could not save assessment to local storage.';
+
+      // store last result for download button
+      localStorage.setItem('endocrine_assessment_last', JSON.stringify(record));
+    });
+
+    document.getElementById('downloadJson').addEventListener('click', function(){
+      const last = localStorage.getItem('endocrine_assessment_last');
+      if(!last){
+        alert('No saved result found. Please run an assessment first.');
+        return;
+      }
+      const blob = new Blob([last], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'endocrine_assessment_last.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // On load: if last exists, show
+    window.addEventListener('DOMContentLoaded', ()=>{
+      try{
+        const last = JSON.parse(localStorage.getItem('endocrine_assessment_last') || 'null');
+        if(last){
+          resultsContainer.style.display = 'block';
+          riskEl.textContent = last.probability + '%';
+          const cat = categoryFromProbability(last.probability);
+          categoryEl.textContent = cat.label; categoryEl.className = 'risk-category ' + cat.className;
+          bmiEl.textContent = 'BMI: ' + (last.bmi || '--');
+          explanationEl.textContent = cat.advice;
+          saveMessageEl.textContent = 'Loaded last saved assessment from local storage.';
+        }
+      }catch(e){console.warn('no last result');}
+    });
+  </script>
 </body>
 </html>

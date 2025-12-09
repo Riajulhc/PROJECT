@@ -6,7 +6,7 @@ async function fetchHistory() {
     container.innerHTML = '<p><span class="spinner"></span> Fetching data...</p>';
 
     try {
-        const response = await fetch('http://localhost:3000/api/assessments/history');
+        const response = await fetch('http://localhost:4000/api/assessments/history');
         const historyData = await response.json();
 
         if (response.ok && historyData.length > 0) {

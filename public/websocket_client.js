@@ -1,5 +1,5 @@
 // public/websocket_client.js
-const socket = new WebSocket('ws://localhost:3000');
+const socket = new WebSocket('ws://localhost:4000');
 const notificationArea = document.getElementById('realtime-notifications'); 
 
 socket.onopen = () => { console.log('WebSocket connected to server.'); };

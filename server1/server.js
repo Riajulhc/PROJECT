@@ -10,7 +10,7 @@ const assessmentRoutes = require('./routes/assessments');
 const wsHandler = require('./websocket/wsHandler');
 
 const app = express();
-const port = 3000;
+const port = 4000;
 
 // Middleware Setup
 app.use(cors()); 

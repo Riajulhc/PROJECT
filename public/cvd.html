@@ -1,59 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>CVD Risk Assessment</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cardiovascular (CVD) Risk Assessment</title>
+  <style>
+    :root{--bg:#f6f8fa;--card:#fff;--muted:#6c757d;--accent:#0b74ff;--good:#28a745;--warn:#ffc107;--danger:#d9534f}
+    html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#222}
+    header{background:linear-gradient(90deg,var(--accent),#0062cc);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+    header h1{margin:0;font-size:18px}
+    a.nav-link{color:var(--accent);text-decoration:none;font-size:14px}
+    .container{max-width:960px;margin:24px auto;padding:16px}
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(17,24,39,0.06)}
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{font-weight:600;margin-bottom:6px}
+    input[type="number"],select{padding:10px;border-radius:8px;border:1px solid #e6e9ee;background:#fbfdff}
+    .full{grid-column:1/-1}
+    button{padding:12px;border-radius:8px;border:0;color:white;background:var(--accent);cursor:pointer;font-weight:700}
+    .muted{color:var(--muted)}
+    .results{margin-top:14px;padding:14px;border-radius:8px;border:1px dashed #e6e9ee;background:#fcfeff}
+    .risk-category{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700}
+    .low{background:rgba(40,167,69,0.08);color:var(--good);border:1px solid rgba(40,167,69,0.14)}
+    .moderate{background:rgba(255,193,7,0.08);color:var(--warn);border:1px solid rgba(255,193,7,0.14)}
+    .high{background:rgba(217,83,79,0.08);color:var(--danger);border:1px solid rgba(217,83,79,0.14)}
+
+    /* validation/loading visuals */
+    .error-border{box-shadow:0 0 0 3px rgba(217,83,79,0.06);border-color:#d9534f}
+    .success-border{box-shadow:0 0 0 3px rgba(40,167,69,0.06);border-color:#28a745}
+    .is-loading{opacity:0.85}
+    .spinner{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4);border-top-color:white;animation:spin 1s linear infinite;margin-right:8px;vertical-align:-2px}
+    .warning{color:#856404;background:#fff3cd;padding:8px;border-radius:6px;border:1px solid #ffeeba}
+    .success-message{color:#155724;background:#d4edda;padding:8px;border-radius:6px;border:1px solid #c3e6cb}
+    .error{color:#721c24;background:#f8d7da;padding:8px;border-radius:6px;border:1px solid #f5c6cb}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (max-width:720px){form{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start} .container{padding:8px}}
+  </style>
 </head>
 <body>
-    <header><h1>Cardiovascular Risk Assessment</h1></header>
-    <div id="realtime-notifications"></div>
+  <header>
+    <h1>Cardiovascular Risk Assessment</h1>
+    <a class="nav-link" href="index.html">← Back to Home</a>
+  </header>
 
-    <div class="main-content">
-        <div class="assessment-card">
-            <a href="index.html" class="nav-link">← Back to Home</a>
-            <h2>Patient Data & Lifestyle</h2>
-            
-            <form id="cvdForm">
-                <label for="age">Age (Years):</label>
-                <input type="number" id="age" min="20" max="80" required>
-                
-                <label for="weight">Weight (kg):</label>
-                <input type="number" id="weight" step="0.1" required>
-                
-                <label for="height">Height (m):</label>
-                <input type="number" id="height" step="0.01" required>
+  <div class="container">
+    <div id="realtime-notifications" style="margin-bottom:12px"></div>
 
-                <hr>
+    <div class="card">
+      <h2 style="margin-top:0">Patient Data & Lifestyle</h2>
 
-                <label for="systolic">Systolic BP (mmHg):</label>
-                <input type="number" id="systolic" min="120" required>
-
-                <label for="systolic">Diastolic BP (mmHg):</label>
-                <input type="number" id="diastolic" min="80" required>
-                
-                <label for="cholesterol">Total Cholesterol (mg/dL):</label>
-                <input type="number" id="cholesterol" min="100" required>
-                
-                <label>Smoking Status:</label>
-                <input type="radio" name="smoker" value="yes" required> Smoker
-                <input type="radio" name="smoker" value="no"> Non-Smoker
-                
-                <label>Diabetes Diagnosis:</label>
-                <input type="radio" name="diabetes" value="yes" required> Yes
-                <input type="radio" name="diabetes" value="no"> No
-                
-                <button type="submit">Calculate & Save Risk</button>
-            </form>
-            
-            <div id="results">
-                <h2>Assessment Results</h2>
-                <p>Submit the form above to view results.</p>
-            </div>
+      <form id="cvdForm" aria-describedby="form-help">
+        <div>
+          <label for="age">Age (years)</label>
+          <input type="number" id="age" name="age" min="18" max="120" placeholder="e.g., 55" required />
         </div>
-    </div>
 
-    <script src="websocket_client.js"></script>
-    <script src="cvd_script.js"></script>
+        <div>
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" name="weight" step="0.1" min="20" max="400" placeholder="e.g., 85" required />
+        </div>
+
+        <div>
+          <label for="height">Height (m)</label>
+          <input type="number" id="height" name="height" step="0.01" min="0.6" max="2.5" placeholder="e.g., 1.78" required />
+        </div>
+
+        <div>
+          <label for="systolic_bp">Systolic BP (mmHg)</label>
+          <input type="number" id="systolic_bp" name="systolic_bp" min="60" max="260" placeholder="e.g., 135" required />
+        </div>
+
+        <div>
+          <label for="diastolic_bp">Diastolic BP (mmHg)</label>
+          <input type="number" id="diastolic_bp" name="diastolic_bp" min="30" max="160" placeholder="e.g., 85" required />
+        </div>
+
+        <div>
+          <label for="cholesterol">Total Cholesterol (mg/dL)</label>
+          <input type="number" id="cholesterol" name="cholesterol" min="80" max="500" placeholder="e.g., 210" required />
+        </div>
+
+        <div>
+          <label>Smoking Status</label>
+          <div style="display:flex;gap:12px;align-items:center">
+            <label class="muted"><input type="radio" name="smoker" value="yes"> Smoker</label>
+            <label class="muted"><input type="radio" name="smoker" value="no" checked> Non-Smoker</label>
+          </div>
+        </div>
+
+        <div>
+          <label>Diabetes Diagnosis</label>
+          <div style="display:flex;gap:12px;align-items:center">
+            <label class="muted"><input type="radio" name="diabetes" value="yes"> Yes</label>
+            <label class="muted"><input type="radio" name="diabetes" value="no" checked> No</label>
+          </div>
+        </div>
+
+        <div class="full" style="display:flex;gap:10px;align-items:center;margin-top:10px">
+          <button type="submit" id="calculateCVDButton">Calculate & Save Risk</button>
+          <button type="button" id="downloadLast" style="background:#6c757d">Download Last</button>
+        </div>
+
+        <div id="form-help" class="full" style="margin-top:10px;color:var(--muted);font-size:0.95em">This is a demo calculator — not a medical diagnosis. Results are saved locally and attempted to be sent to the server.</div>
+      </form>
+
+      <div id="results" class="results" style="display:block;margin-top:16px">
+        <h2>Assessment Results</h2>
+        <p>Submit the form above to view results.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JS file -->
+  <script src="cvd_script.js"></script>
 </body>
 </html>
